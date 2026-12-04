@@ -1,14 +1,10 @@
-# Pulse Audio Visualizer
+# Blopy Audio Visualizer
 
 A standalone, local audio visualizer. A pure-black ferrofluid orb floats on a white canvas and moves toward the viewer with bass, while treble and rhythm create fine surface ripples and pulses. The orb is a subdivided 3D sphere deformed by GPU vertex shaders with animated Perlin noise. Load music files, listen to room audio through a microphone, or share system audio from another app. Audio stays on your device.
 
 ## Run it in a browser
 
 Open `index.html` in a modern browser. No install, server, or build step is required. Use **Add tracks** to select one or more audio files, or drag files onto the visualizer or queue. WAV, FLAC, M4A, MP3, AAC, OGG, AIFF, and other audio formats can be selected. Actual playback depends on the codecs built into your browser; selecting a file does not guarantee the browser can decode it.
-
-## Build the Windows app
-
-Install Node.js 22 or newer, then run `npm install` and `npm run dist:win` from this folder. The build creates `release/Pulse Audio Visualizer-Setup-1.0.0-x64.exe` and `release/Pulse Audio Visualizer-Portable-1.0.0-x64.exe`. The setup version installs the app; the portable version runs without installation. The desktop app opens maximized to use the full screen. Audio is still loaded locally from the computer.
 
 ## Controls
 
