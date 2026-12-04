@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="A local sound-reactive ferrofluid visualizer with touch ripples, device tilt, and live audio input.">
+    <title>Pulse — Audio Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body class="visualizer-mode">
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Pulse home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>PULSE<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-center"><span class="live-dot"></span> YOUR MUSIC, IN MOTION</div>
+      </header>
+
+      <section class="workspace" aria-label="Audio visualizer">
+        <section class="player-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE LISTENING ROOM</p>
+              <h1>Feel the frequency<span class="heading-dot">.</span></h1>
+            </div>
+            <div class="session-status"><span class="status-indicator" id="status-indicator"></span><span id="status-label">READY WHEN YOU ARE</span></div>
+          </div>
+
+          <div class="visualizer-frame" id="drop-zone">
+            <canvas id="visualizer" aria-label="Sound-reactive magnetic liquid orb. Tap or click to create ripples; tilt a mobile device to move the fluid."></canvas>
+            <div class="visualizer-toolbar">
+              <div class="visualizer-actions-left">
+                <button class="cover-button add-tracks-button" id="add-tracks" type="button" aria-label="Add audio tracks" title="Add tracks">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v5h14v-5"/></svg>
+                  <span>Add tracks</span>
+                </button>
+                <div class="live-input-controls" role="group" aria-label="Live audio inputs">
+                  <button class="cover-button live-input-button" id="room-input" type="button" aria-pressed="false" title="Listen to music in the room using your microphone">ROOM MIC</button>
+                  <button class="cover-button live-input-button" id="system-input" type="button" aria-pressed="false" title="Choose a screen to visualize system audio from other apps">SYSTEM AUDIO</button>
+                </div>
+              </div>
+              <button class="cover-button fullscreen-button" id="fullscreen-toggle" type="button" aria-label="Enter fullscreen" title="Enter fullscreen">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/></svg>
+              </button>
+            </div>
+            <div class="drop-prompt" id="drop-prompt">
+              <strong>Drop tracks or choose a live input</strong>
+              <span>Tap the orb to ripple · tilt your device to pool</span>
+            </div>
+            <div class="visualizer-caption" aria-live="polite">
+              <span id="visualizer-artist"></span>
+              <strong id="visualizer-title"></strong>
+            </div>
+            <div class="visualizer-footer"><span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          </div>
+
+          <div class="now-playing">
+            <div class="track-identity">
+              <div class="track-art" id="track-art" aria-hidden="true"><span class="art-glyph">♫</span></div>
+              <div class="track-copy"><span class="eyebrow">NOW PLAYING</span><h2 id="track-title">Nothing playing yet</h2><p id="track-subtitle">Add a track to get started</p></div>
+            </div>
+            <div class="playback-controls">
+              <div class="transport">
+                <button class="transport-button" id="previous-track" type="button" aria-label="Previous track" title="Previous track">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 6 8 12l11 6z"/></svg>
+                </button>
+                <button class="play-button" id="play-toggle" type="button" aria-label="Play" title="Play">
+                  <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg>
+                  <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zm5 0h3v14h-3z"/></svg>
+                </button>
+                <button class="transport-button" id="next-track" type="button" aria-label="Next track" title="Next track">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 6l11 6-11 6z"/></svg>
+                </button>
+                <button class="transport-button mode-button" id="loop-toggle" type="button" aria-label="Loop off" title="Loop off" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg>
+                </button>
+                <button class="transport-button mode-button" id="queue-toggle" type="button" aria-label="Hide queue" title="Hide queue" aria-controls="queue-panel" aria-expanded="true">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h10M18 15v6m-3-3h6"/></svg>
+                </button>
+              </div>
+              <div class="timeline">
+                <span class="time-label" id="elapsed-time">0:00</span>
+                <input id="seek-bar" class="range seek-range" type="range" min="0" max="1000" value="0" aria-label="Seek through track" style="--range-progress: 0%">
+                <span class="time-label" id="duration-time">0:00</span>
+              </div>
+            </div>
+            <div class="volume-control">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4zm12-2a6 6 0 0 1 0 8m2-11a10 10 0 0 1 0 14"/></svg>
+              <input id="volume-bar" class="range volume-range" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume" style="--range-progress: 80%">
+            </div>
+          </div>
+          <audio id="audio-player" preload="metadata"></audio>
+
+        </section>
+
+        <aside class="queue-panel" id="queue-panel" aria-label="Up next">
+          <div class="queue-heading">
+            <div><p class="eyebrow">LISTENING SESSION</p><h2>In the mix <span id="track-count" class="count-badge">0</span></h2></div>
+            <div class="queue-actions">
+              <button class="text-button" id="clear-queue" type="button" disabled>Clear</button>
+              <button class="queue-close" id="close-queue-panel" type="button" aria-label="Close queue" title="Close queue">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+          </div>
+          <button class="upload-drop" id="upload-drop" type="button">
+            <span class="upload-plus" aria-hidden="true">+</span>
+            <span><strong>Add music</strong><small>Bring another track into the session</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5 7 7-7 7M5 12h13"/></svg>
+          </button>
+          <ol class="track-list" id="track-list" aria-label="Track queue"></ol>
+          <div class="queue-empty" id="queue-empty">
+            <div class="empty-disc"><span>♫</span></div>
+            <p>Room for a new favorite</p>
+            <span>Add a track to set the mood.</span>
+          </div>
+          <div class="queue-footer"><span>LOCAL SESSION</span><span class="privacy-lock" aria-label="Your files stay on this device">PRIVATE · ON THIS DEVICE</span></div>
+        </aside>
+      </section>
+      <footer class="page-footer"><span>MADE FOR THE WAY MUSIC FEELS.</span><span>YOUR AUDIO NEVER LEAVES YOUR DEVICE.</span></footer>
+      <input id="file-input" type="file" accept="audio/*,.mp3,.wav,.wave,.flac,.m4a,.mp4,.aac,.ogg,.oga,.opus,.weba,.aif,.aiff,.aifc,.caf,.wma,.ape,.alac,.amr,.3gp,.ac3,.dts,.mid,.midi,.mka,.mpc,.wv,.tta,.tak,.au,.snd,.voc,.ra,.rm" multiple hidden>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>
