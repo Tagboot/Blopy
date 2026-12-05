@@ -12,7 +12,7 @@ Open `index.html` in a modern browser. No install, server, or build step is requ
 - The loop button cycles between off, repeat-current-track, and repeat-queue. The queue button opens a glassy queue window; press Escape, the close control, or the queue button again to dismiss it.
 - The visualizer fits the browser window without page-level scrolling. Long queues scroll within the queue window.
 - Playback, audio-input, fullscreen, and queue controls are grouped within the white workspace.
-- The app opens in a clean, full-window visualizer view. The top-right control toggles browser fullscreen without revealing the old player interface.
+- The app opens in a clean, full-window visualizer view. The top-right control toggles browser fullscreen interface.
 - The clean view keeps custom previous, play/pause, next, loop, and queue buttons below the orb.
 - Use **Room mic** to visualize sound picked up by your microphone, or **System audio** to choose a screen and visualize audio from other apps. Both inputs are opt-in and analyzed locally. The Windows desktop app asks which screen to share and captures system loopback audio; browser and other-platform support depends on the available capture APIs.
 - Bass from 60–150 Hz drives the orb's forward movement; bass (20–150 Hz) also drives the speed and amplitude of traveling waves. Treble (2,000–4,000 Hz) adds fine ripples, and detected beats pulse the surface. Mids (150–2,000 Hz) continue to drive broader surface ripples. Frequency levels are smoothed with a quick attack and slower release for a viscous response.
